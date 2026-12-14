@@ -3,7 +3,8 @@
 
 ![Dashboard](imagens/dashboardwan.png)
 
-
+O link caiu? Por qual operadora estamos saindo? Os serviços externos (nuvens, SaaS, governo, NTP, DNS) estão no ar? O problema é nosso ou do provedor?
+Todos os testes saem do servidor Zabbix. Instale-o dentro da rede que será monitorada.
 
 ## Problemas Resovidos
 
@@ -58,6 +59,33 @@ Item mestre `mtr_json.sh["{$MTR.TARGET}","{$MTR.CYCLES}"]` → itens dependentes
 ![alt text](imagens/zabbix/04-template-macros.png)
 
 ## Como importar em outro ambiente
+
+## Etapa 1 – Preparar o servidor Zabbix
+
+**O que faz:** instala as ferramentas usadas pelos testes de ping e MTR e o agente usado no teste de DNS.
+
+```bash
+apt install fping mtr-tiny zabbix-agent2
+setcap cap_net_raw+ep /usr/bin/mtr-packet
+cp scripts/externos/mtr_json.sh /usr/lib/zabbix/externalscripts/
+chmod 755 /usr/lib/zabbix/externalscripts/mtr_json.sh
+```
+
+No `zabbix_server.conf` (ou `zabbix_proxy.conf`):
+
+```
+Timeout=25
+ExternalScripts=/usr/lib/zabbix/externalscripts
+```
+
+Reinicie o serviço e libere a **saída** do servidor para:
+
+* ICMP;
+* TCP 443 e 53;
+* UDP 123;
+* HTTPS para as páginas de status e para `ipinfo.io`.
+
+Se houver proxy HTTP na rede, preencha o campo *HTTP proxy* nos itens do tipo HTTP agent.
 
 1. Zabbix → **Data collection → Templates → Import**: `templates/*.yaml`. Depois **Hosts → Import**: `hosts/hosts-rede-externa.yaml` (39 hosts, já vinculados aos templates e grupos).
 2. No servidor Zabbix: instalar `mtr` e copiar `mtr_json.sh` para a pasta `ExternalScripts` (o script não está neste pacote — copiar de `/usr/lib/zabbix/externalscripts/` do servidor atual).
