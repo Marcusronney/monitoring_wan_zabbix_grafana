@@ -1,0 +1,92 @@
+{
+  "grupos": [
+    {
+      "groupid": "55",
+      "name": "net"
+    },
+    {
+      "groupid": "67",
+      "name": "Monitoramento MTR"
+    },
+    {
+      "groupid": "74",
+      "name": "INTERNET EXTERNA"
+    }
+  ],
+  "valuemaps": [
+    {
+      "valuemapid": "1170",
+      "hostid": "10701",
+      "name": "SEFAZ",
+      "uuid": "",
+      "mappings": [
+        {
+          "value": "0",
+          "newvalue": "Offline",
+          "type": "0"
+        },
+        {
+          "value": "1",
+          "newvalue": "Disponível",
+          "type": "0"
+        },
+        {
+          "value": "2",
+          "newvalue": "Indisponível",
+          "type": "0"
+        }
+      ]
+    },
+    {
+      "valuemapid": "1256",
+      "hostid": "10701",
+      "name": "Sefaz disponibilidade",
+      "uuid": "",
+      "mappings": [
+        {
+          "value": "0",
+          "newvalue": "Disponível",
+          "type": "0"
+        },
+        {
+          "value": "2",
+          "newvalue": "Instável",
+          "type": "0"
+        },
+        {
+          "value": "3",
+          "newvalue": "Indisponível",
+          "type": "0"
+        }
+      ]
+    },
+    {
+      "valuemapid": "1255",
+      "hostid": "11495",
+      "name": "Status oficial",
+      "uuid": "",
+      "mappings": [
+        {
+          "value": "0",
+          "newvalue": "Operacional",
+          "type": "0"
+        },
+        {
+          "value": "1",
+          "newvalue": "Informativo / manutenção",
+          "type": "0"
+        },
+        {
+          "value": "2",
+          "newvalue": "Degradado",
+          "type": "0"
+        },
+        {
+          "value": "3",
+          "newvalue": "Interrupção",
+          "type": "0"
+        }
+      ]
+    }
+  ]
+}

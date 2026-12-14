@@ -20,15 +20,6 @@
 
 **Grafana Labs** https://grafana.com/orgs/marcusronney/dashboards/
 
-## Fontes de dados
-
-| Painéis | Grupo no Zabbix | Como é coletado | Template |
-|---|---|---|---|
-| Alvos externos (cards OK/FORA e tabela) | `INTERNET EXTERNA` (17 hosts, um por destino; os DNS públicos ficam no host *Internet - Resolucao DNS*) | Ping ICMP e checagem TCP feitos **pelo próprio servidor Zabbix** (itens *simple check*, sem agente) | *Template Module ICMP Ping* (oficial) + **Internet – alvo externo HTTPS/DNS** |
-| Links (cards e ICMP) | `net` (hosts `Link…` e `Google`, 8 IPs) | Ping ICMP pelo Zabbix | *Template Module ICMP Ping* |
-| MTR | `Monitoramento MTR` (12 hosts) | Script externo `mtr_json.sh` no servidor Zabbix (pasta *ExternalScripts*), a cada `{$MTR.INTERVAL}` | **Template MTR - Analise de Pacotes de Rede** |
-| Speedtest | hosts `Speed_test` (Openlink) e `Speed_test_Frionline` | Item *trapper* `speedtestX`: um script de speedtest em cada link envia o JSON com `zabbix_sender`; o Zabbix separa em download, upload, latência, perda e provedor | **Template - SpeedTest** |
-| Alertas ativos | grupos acima + `REDE` | Triggers dos templates | — |
 
 ### Template "Internet – alvo externo HTTPS/DNS"
 
@@ -87,9 +78,23 @@ Item mestre `mtr_json.sh["{$MTR.TARGET}","{$MTR.CYCLES}"]` → itens dependentes
 | `imagens/dashboard-rede-externa.jpg` | Captura da dashboard após a correção |
 
 
-# Speedtest de links de internet no Zabbix
+## Fontes de dados
+
+| Painéis | Grupo no Zabbix | Como é coletado | Template |
+|---|---|---|---|
+| Alvos externos (cards OK/FORA e tabela) | `INTERNET EXTERNA` (17 hosts, um por destino; os DNS públicos ficam no host *Internet - Resolucao DNS*) | Ping ICMP e checagem TCP feitos **pelo próprio servidor Zabbix** (itens *simple check*, sem agente) | *Template Module ICMP Ping* (oficial) + **Internet – alvo externo HTTPS/DNS** |
+| Links (cards e ICMP) | `net` (hosts `Link…` e `Google`, 8 IPs) | Ping ICMP pelo Zabbix | *Template Module ICMP Ping* |
+| MTR | `Monitoramento MTR` (12 hosts) | Script externo `mtr_json.sh` no servidor Zabbix (pasta *ExternalScripts*), a cada `{$MTR.INTERVAL}` | **Template MTR - Analise de Pacotes de Rede** |
+| Speedtest | hosts `Speed_test` (Openlink) e `Speed_test_Frionline` | Item *trapper* `speedtestX`: um script de speedtest em cada link envia o JSON com `zabbix_sender`; o Zabbix separa em download, upload, latência, perda e provedor | **Template - SpeedTest** |
+| Alertas ativos | grupos acima + `REDE` | Triggers dos templates | — |
+
+
+
+# Speedtest: links de internet no Zabbix
 
 Mede periodicamente a velocidade real de cada link de internet (download, upload, latência e provedor) e guarda o histórico no Zabbix, onde pode ser exibido no Grafana ou em dashboards do próprio Zabbix.
+
+![speedtest](imagens/speedtest.png)
 
 ## Como funciona
 
@@ -114,9 +119,8 @@ speedtest_zabbix.sh -s <host do link>                   host do link (ex.: Speed
 | Rede | Um caminho de saída por link a medir (ver passo 3) |
 | Consumo | Cada teste transfere de 150 a 400 MB, dependendo da velocidade do link |
 
-## 1. Template no Zabbix
+## 1. Template - Zabbix
 
-Crie o template (ou importe um YAML equivalente) com estes itens:
 
 | Nome | Tipo | Chave | Tipo de informação | Unidade | Pré-processamento |
 |---|---|---|---|---|---|
@@ -141,7 +145,7 @@ Nome: `{HOST.NAME}: speedtest sem resultado há 3 h` · Severidade: Aviso.
 
 ## 2. Hosts no Zabbix
 
-Para cada link, crie um host (ex.: `Speedtest-LinkA`) e vincule o template. Itens trapper não precisam de agente; qualquer interface serve. O **nome técnico do host** é o que o script usa no parâmetro `-s`.
+Para cada link, crie um host (ex.: `Speedtest-LinkA`) e vincule o template. Itens trapper não precisam de agente, qualquer interface serve. O **nome técnico do host** é o que o script usa no parâmetro `-s`.
 
 ## 3. Fazer cada teste sair pelo seu link
 
@@ -286,7 +290,7 @@ Um teste por hora por link costuma equilibrar histórico e consumo de banda. Par
 
 ## Scraping
 
-Um **pré-processamento JavaScript** (arquivos em `scripts/preprocessamento/`) devolve `{"code":0-3,"text":"...","n":N}`. Dois itens *dependentes* separam `code` e `text`.
+Um **pré-processamento JavaScript** (em `scripts/preprocessamento/`) devolve `{"code":0-3,"text":"...","n":N}`. Dois itens *dependentes* separam `code` e `text`.
 
 | Provedor | URL | Regra |
 |---|---|---|

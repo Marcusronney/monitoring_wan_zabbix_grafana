@@ -1,0 +1,901 @@
+{
+  "zabbix_export": {
+    "version": "7.4",
+    "template_groups": [
+      {
+        "uuid": "7df96b18c230490a9a0a9e2307226338",
+        "name": "Templates"
+      },
+      {
+        "uuid": "57b7ae836ca64446ba2c296389c009b7",
+        "name": "Templates/Modules"
+      }
+    ],
+    "templates": [
+      {
+        "uuid": "92f95573c18c49f799f6e32f4b60d19c",
+        "template": "Template - SpeedTest",
+        "name": "Template - SpeedTest",
+        "groups": [
+          {
+            "name": "Templates"
+          }
+        ],
+        "items": [
+          {
+            "uuid": "c7017d178d4b4fb2b148d6b8655fdf04",
+            "name": "X SpeedTest RAW",
+            "type": "TRAP",
+            "key": "speedtestX",
+            "history": "90d",
+            "value_type": "TEXT",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Internet X SpeedTest"
+              }
+            ]
+          },
+          {
+            "uuid": "8e5b6d21f6e4475aae9d8750c5c44ab8",
+            "name": "Download Speed",
+            "type": "DEPENDENT",
+            "key": "Xspeedtest_download",
+            "history": "90d",
+            "units": "Bps",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": [
+                  "$.download.bytes"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "speedtestX"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Internet X SpeedTest"
+              }
+            ]
+          },
+          {
+            "uuid": "78de3d2bdd054013b3daa8d263329010",
+            "name": "ISP Provider",
+            "type": "DEPENDENT",
+            "key": "Xspeedtest_isp",
+            "history": "90d",
+            "value_type": "TEXT",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": [
+                  "$.isp"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "speedtestX"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Internet X SpeedTest"
+              }
+            ]
+          },
+          {
+            "uuid": "ee3f4e59c2144f118091c7a751b8e4ac",
+            "name": "Latency",
+            "type": "DEPENDENT",
+            "key": "Xspeedtest_latency",
+            "history": "90d",
+            "value_type": "FLOAT",
+            "units": "ms",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": [
+                  "$.ping.latency"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "speedtestX"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Internet X SpeedTest"
+              }
+            ]
+          },
+          {
+            "uuid": "c5898f5aebe34db79391af05524df7fc",
+            "name": "Packet Loss",
+            "type": "DEPENDENT",
+            "key": "Xspeedtest_packetloss",
+            "history": "90d",
+            "value_type": "FLOAT",
+            "units": "%",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": [
+                  "$.packetLoss"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "speedtestX"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Internet X SpeedTest"
+              }
+            ]
+          },
+          {
+            "uuid": "cd8e6e4b541142208b4b08350c5522a6",
+            "name": "Upload Speed",
+            "type": "DEPENDENT",
+            "key": "Xspeedtest_upload",
+            "history": "90d",
+            "units": "Bps",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": [
+                  "$.upload.bytes"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "speedtestX"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Internet X SpeedTest"
+              }
+            ]
+          },
+          {
+            "uuid": "5392f44da22145d98e646c30ed526f33",
+            "name": "URL Result",
+            "type": "DEPENDENT",
+            "key": "Xspeedtest_urlresult",
+            "history": "90d",
+            "value_type": "TEXT",
+            "preprocessing": [
+              {
+                "type": "JSONPATH",
+                "parameters": [
+                  "$.result.url"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "speedtestX"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Internet X SpeedTest"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "37e5eb5606bc4abba66c8b20381a1e8a",
+        "template": "Template Module ICMP Ping",
+        "name": "Template Module ICMP Ping",
+        "description": "Template Module ICMP Ping version: 0.12",
+        "groups": [
+          {
+            "name": "Templates/Modules"
+          }
+        ],
+        "items": [
+          {
+            "uuid": "db5a94f6cea14deba957202b2f014469",
+            "name": "ICMP ping",
+            "type": "SIMPLE",
+            "key": "icmpping",
+            "delay": "60",
+            "history": "1w",
+            "valuemap": {
+              "name": "Service state"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Status"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "b030876299434f3ba43e11c584104a81",
+                "expression": "max(/Template Module ICMP Ping/icmpping,#4)=0",
+                "name": "Unavailable by ICMP ping",
+                "priority": "HIGH",
+                "description": "Last value: {ITEM.LASTVALUE1}.\nLast three attempts returned timeout.  Please check device connectivity.",
+                "manual_close": "YES"
+              }
+            ]
+          },
+          {
+            "uuid": "04b21adaf422473a88df2c52786474ed",
+            "name": "ICMP loss",
+            "type": "SIMPLE",
+            "key": "icmppingloss",
+            "delay": "60",
+            "history": "1w",
+            "value_type": "FLOAT",
+            "units": "%",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Status"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "42c4b0310aaf4b9c8cb502542b7dea90",
+                "expression": "min(/Template Module ICMP Ping/icmppingloss,5m)>{$ICMP_LOSS_WARN} and min(/Template Module ICMP Ping/icmppingloss,5m)<100",
+                "name": "High ICMP ping loss",
+                "priority": "WARNING",
+                "manual_close": "YES",
+                "dependencies": [
+                  {
+                    "name": "Unavailable by ICMP ping",
+                    "expression": "max(/Template Module ICMP Ping/icmpping,#4)=0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "a79e33e5fd264725b934f603fa071555",
+            "name": "ICMP response time",
+            "type": "SIMPLE",
+            "key": "icmppingsec",
+            "delay": "60",
+            "history": "1w",
+            "value_type": "FLOAT",
+            "units": "s",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Status"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "32b4d8f3eba34bd380803410111d4b7f",
+                "expression": "avg(/Template Module ICMP Ping/icmppingsec,5m)>{$ICMP_RESPONSE_TIME_WARN}",
+                "name": "High ICMP ping response time",
+                "priority": "WARNING",
+                "manual_close": "YES",
+                "dependencies": [
+                  {
+                    "name": "High ICMP ping loss",
+                    "expression": "min(/Template Module ICMP Ping/icmppingloss,5m)>{$ICMP_LOSS_WARN} and min(/Template Module ICMP Ping/icmppingloss,5m)<100"
+                  },
+                  {
+                    "name": "Unavailable by ICMP ping",
+                    "expression": "max(/Template Module ICMP Ping/icmpping,#4)=0"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "macros": [
+          {
+            "macro": "{$ICMP_LOSS_WARN}",
+            "value": "20"
+          },
+          {
+            "macro": "{$ICMP_RESPONSE_TIME_WARN}",
+            "value": "0.15"
+          }
+        ],
+        "valuemaps": [
+          {
+            "uuid": "bdb5d65d925542eaa61c302dc40fbfe8",
+            "name": "Service state",
+            "mappings": [
+              {
+                "value": "0",
+                "newvalue": "Down"
+              },
+              {
+                "value": "1",
+                "newvalue": "Up"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "7ee8a43a247a4959b5c453f698213e06",
+        "template": "Template MTR - Analise de Pacotes de Rede",
+        "name": "Template MTR - Analise de Pacotes de Rede",
+        "description": "Autor: Marcus Rônney",
+        "groups": [
+          {
+            "name": "Templates"
+          }
+        ],
+        "items": [
+          {
+            "uuid": "1b135dfdb9614c81be9f53fac581ae7e",
+            "name": "MTR: latência média no destino",
+            "type": "DEPENDENT",
+            "key": "mtr.destination.avg",
+            "value_type": "FLOAT",
+            "units": "ms",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "var data = JSON.parse(value);\nvar hubs = data.report.hubs;\nvar last = hubs[hubs.length - 1];\n\nreturn Number(last.Avg);"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]"
+            },
+            "triggers": [
+              {
+                "uuid": "1fc9d6d7e1d24924928102af414e8dfb",
+                "expression": "avg(/Template MTR - Analise de Pacotes de Rede/mtr.destination.avg,10m)\n>{$MTR.RTT.HIGH}",
+                "name": "MTR: latência crítica acima de {$MTR.RTT.HIGH} ms para {$MTR.TARGET}",
+                "status": "DISABLED",
+                "priority": "HIGH",
+                "manual_close": "YES"
+              },
+              {
+                "uuid": "75e0b399d9364741b4deb683eb2e0710",
+                "expression": "avg(/Template MTR - Analise de Pacotes de Rede/mtr.destination.avg,15m)\n>{$MTR.RTT.WARN}",
+                "name": "MTR: latência média acima de {$MTR.RTT.WARN} ms para {$MTR.TARGET}",
+                "status": "DISABLED",
+                "priority": "WARNING",
+                "manual_close": "YES"
+              }
+            ]
+          },
+          {
+            "uuid": "248c427a0be847f691363db7be3493f2",
+            "name": "MTR: melhor latência no destino",
+            "type": "DEPENDENT",
+            "key": "mtr.destination.best",
+            "value_type": "FLOAT",
+            "units": "ms",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "var data = JSON.parse(value);\nvar hubs = data.report.hubs;\nvar last = hubs[hubs.length - 1];\n\nreturn Number(last.Best);"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]"
+            }
+          },
+          {
+            "uuid": "d4381b577df8479f897a870347537120",
+            "name": "MTR: endereço do destino identificado",
+            "type": "DEPENDENT",
+            "key": "mtr.destination.host",
+            "value_type": "CHAR",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "var data = JSON.parse(value);\nvar hubs = data.report.hubs;\nvar last = hubs[hubs.length - 1];\n\nreturn String(last.host);"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]"
+            }
+          },
+          {
+            "uuid": "6730a294e231455bbaa5d97a163af801",
+            "name": "MTR: perda no destino",
+            "type": "DEPENDENT",
+            "key": "mtr.destination.loss",
+            "value_type": "FLOAT",
+            "units": "%",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "var data = JSON.parse(value);\n\nif (\n    !data.report ||\n    !data.report.hubs ||\n    data.report.hubs.length === 0\n) {\n    throw \"Relatório MTR sem saltos\";\n}\n\nvar last = data.report.hubs[data.report.hubs.length - 1];\n\nreturn Number(last[\"Loss%\"]);"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]"
+            },
+            "triggers": [
+              {
+                "uuid": "d3604e1ba95843e0a0a27a38b6608305",
+                "expression": "min(/Template MTR - Analise de Pacotes de Rede/mtr.destination.loss,15m)>{$MTR.LOSS.WARN}",
+                "name": "MTR: perda acima de {$MTR.LOSS.WARN}% para {$MTR.TARGET}",
+                "status": "DISABLED",
+                "priority": "WARNING"
+              },
+              {
+                "uuid": "bd1eb61867ce4542b1cbe63c50d5c21b",
+                "expression": "min(/Template MTR - Analise de Pacotes de Rede/mtr.destination.loss,10m)\n>{$MTR.LOSS.HIGH}",
+                "name": "MTR: perda crítica acima de {$MTR.LOSS.HIGH}% para {$MTR.TARGET}",
+                "status": "DISABLED",
+                "priority": "HIGH"
+              }
+            ]
+          },
+          {
+            "uuid": "06a95f5a06d64813b8628ae8f5f6a3fb",
+            "name": "MTR: variação de latência no destino",
+            "type": "DEPENDENT",
+            "key": "mtr.destination.stdev",
+            "value_type": "FLOAT",
+            "units": "ms",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "var data = JSON.parse(value);\nvar hubs = data.report.hubs;\nvar last = hubs[hubs.length - 1];\n\nreturn Number(last.StDev);"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]"
+            }
+          },
+          {
+            "uuid": "42223b826d424767a07eff13c37c6a48",
+            "name": "MTR: pior latência no destino",
+            "type": "DEPENDENT",
+            "key": "mtr.destination.worst",
+            "value_type": "FLOAT",
+            "units": "ms",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "var data = JSON.parse(value);\nvar hubs = data.report.hubs;\nvar last = hubs[hubs.length - 1];\n\nreturn Number(last.Wrst);"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]"
+            },
+            "triggers": [
+              {
+                "uuid": "6a8615beb31c4513a347e38f005be3f0",
+                "expression": "count(/Template MTR - Analise de Pacotes de Rede/mtr.destination.worst,15m,\"gt\",{$MTR.RTT.WORST})>=3",
+                "name": "MTR: pior latência no destino",
+                "status": "DISABLED",
+                "priority": "HIGH"
+              }
+            ]
+          },
+          {
+            "uuid": "3ea86991fee6469c9f8691e05846309f",
+            "name": "MTR: primeiro salto com perda persistente",
+            "type": "DEPENDENT",
+            "key": "mtr.hop.firstpersistentloss",
+            "value_type": "CHAR",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "var data = JSON.parse(value);\nvar hubs = data.report.hubs;\n\nif (!hubs || hubs.length === 0) {\n    return \"Sem saltos\";\n}\n\nfor (var i = 0; i < hubs.length; i++) {\n    var currentLoss = Number(hubs[i][\"Loss%\"]);\n\n    if (isNaN(currentLoss) || currentLoss <= 0) {\n        continue;\n    }\n\n    var persistent = true;\n\n    for (var j = i + 1; j < hubs.length; j++) {\n        var nextLoss = Number(hubs[j][\"Loss%\"]);\n\n        if (isNaN(nextLoss) || nextLoss < currentLoss) {\n            persistent = false;\n            break;\n        }\n    }\n\n    if (persistent) {\n        return hubs[i].count + \" - \" +\n            hubs[i].host + \" - \" +\n            currentLoss + \"%\";\n    }\n}\n\nreturn \"Nenhuma perda persistente\";"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]"
+            }
+          },
+          {
+            "uuid": "cf99a3fbc6884f72b61d29c98c096752",
+            "name": "MTR: quantidade de saltos",
+            "type": "DEPENDENT",
+            "key": "mtr.hops",
+            "units": "saltos",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "var data = JSON.parse(value);\n\nreturn data.report.hubs.length;"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]"
+            },
+            "triggers": [
+              {
+                "uuid": "856203e79d154281b06de5907c588cb4",
+                "expression": "min(/Template MTR - Analise de Pacotes de Rede/mtr.hops,#8)>{$MTR.HOPS.MAX}\nor\nmax(/Template MTR - Analise de Pacotes de Rede/mtr.hops,#8)<{$MTR.HOPS.MIN}",
+                "name": "MTR: quantidade de saltos fora do padrão para {$MTR.TARGET}",
+                "status": "DISABLED",
+                "priority": "INFO",
+                "manual_close": "YES"
+              }
+            ]
+          },
+          {
+            "uuid": "e3e5f6716ac84394848baf31fbbd0ce9",
+            "name": "MTR: relatório JSON para {$MTR.TARGET}",
+            "type": "EXTERNAL",
+            "key": "mtr_json.sh[\"{$MTR.TARGET}\",\"{$MTR.CYCLES}\"]",
+            "delay": "{$MTR.INTERVAL}",
+            "value_type": "TEXT",
+            "timeout": "25s"
+          }
+        ],
+        "macros": [
+          {
+            "macro": "{$MTR.CYCLES}",
+            "value": "5"
+          },
+          {
+            "macro": "{$MTR.HOPS.MAX}",
+            "value": "14"
+          },
+          {
+            "macro": "{$MTR.HOPS.MIN}",
+            "value": "10"
+          },
+          {
+            "macro": "{$MTR.INTERVAL}",
+            "value": "1m"
+          },
+          {
+            "macro": "{$MTR.LOSS.HIGH}",
+            "value": "5"
+          },
+          {
+            "macro": "{$MTR.LOSS.WARN}",
+            "value": "2"
+          },
+          {
+            "macro": "{$MTR.RTT.HIGH}",
+            "value": "150"
+          },
+          {
+            "macro": "{$MTR.RTT.WARN}",
+            "value": "80"
+          },
+          {
+            "macro": "{$MTR.TARGET}",
+            "value": "8.8.8.8"
+          }
+        ]
+      },
+      {
+        "uuid": "d9eb1b2cc8354a2eacfc76855f9c0757",
+        "template": "Template Sefaz NFE",
+        "name": "Template Sefaz NFE",
+        "groups": [
+          {
+            "name": "Templates"
+          }
+        ],
+        "items": [
+          {
+            "uuid": "748d6d26444e43a78309cc09e9602784",
+            "name": "Autorizacao",
+            "key": "autstatus[{$AUT}]",
+            "delay": "300",
+            "history": "7d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONSULTA"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "673ee977147e421087e91f6f112a608e",
+                "expression": "last(/Template Sefaz NFE/autstatus[{$AUT}],#2)<>1",
+                "name": "Serviço Autenticação na {HOST.NAME} autorizador {$AUT} - {ITEM.VALUE}",
+                "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Pagina da {HOST.NAME}",
+                    "expression": "last(/Template Sefaz NFE/discovery[{$LINK}],#2)<>1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "f2f9a372105f4446bf46b6967131c8ea",
+            "name": "Consulta Cadastro",
+            "key": "conscad[{$AUT}]",
+            "delay": "300",
+            "history": "7d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONSULTA"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "6dc310d919f94013bf62a9cc52081aa5",
+                "expression": "last(/Template Sefaz NFE/conscad[{$AUT}],#2)<>1",
+                "name": "Serviço Consultar Cadastro na {HOST.NAME} autorizador {$AUT} - {ITEM.VALUE}",
+                "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Pagina da {HOST.NAME}",
+                    "expression": "last(/Template Sefaz NFE/discovery[{$LINK}],#2)<>1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "dbbac0fa304c4424ad93b2be45f8842b",
+            "name": "Consulta Protocolo",
+            "key": "consprot[{$AUT}]",
+            "delay": "300",
+            "history": "7d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONSULTA"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "8127dfce5ca8451a94e6bc61049971b7",
+                "expression": "last(/Template Sefaz NFE/consprot[{$AUT}],#2)<>1",
+                "name": "Serviço Consulta Protocolo na {HOST.NAME} autorizador {$AUT} - {ITEM.VALUE}",
+                "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Pagina da {HOST.NAME}",
+                    "expression": "last(/Template Sefaz NFE/discovery[{$LINK}],#2)<>1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "c9ec6468290a4697a4eb15ece83a52f9",
+            "name": "Discovery NFe",
+            "key": "discovery[{$LINK}]",
+            "delay": "150",
+            "history": "90d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "DESCOBERTA"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "5e5482bb90674876840270c2d1d26284",
+                "expression": "last(/Template Sefaz NFE/discovery[{$LINK}],#2)<>1",
+                "name": "Pagina da {HOST.NAME}",
+                "priority": "INFO"
+              }
+            ]
+          },
+          {
+            "uuid": "8731a2ee4dbb4eeabf953e4ff2d89e8d",
+            "name": "Inutilização",
+            "key": "inustatus[{$AUT}]",
+            "delay": "300",
+            "history": "7d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONSULTA"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "e5312b6f80304a0b917793bdfabe36ad",
+                "expression": "last(/Template Sefaz NFE/inustatus[{$AUT}],#2)<>1",
+                "name": "Serviço Inutilização na {HOST.NAME} autorizador {$AUT} - {ITEM.VALUE}",
+                "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Pagina da {HOST.NAME}",
+                    "expression": "last(/Template Sefaz NFE/discovery[{$LINK}],#2)<>1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "be2de3ab9eee4458a51c608b0c215de5",
+            "name": "Recepcão Evento",
+            "key": "recevent[{$AUT}]",
+            "delay": "300",
+            "history": "7d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONSULTA"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "bc602ac7a05441ce8c44b8b8ab9d00ec",
+                "expression": "last(/Template Sefaz NFE/recevent[{$AUT}],#2)<>1",
+                "name": "Serviço Recepção Evento na {HOST.NAME} autorizador {$AUT} - {ITEM.VALUE}",
+                "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Pagina da {HOST.NAME}",
+                    "expression": "last(/Template Sefaz NFE/discovery[{$LINK}],#2)<>1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "26ff2de2dce84285a7d709c6d45fdece",
+            "name": "Retorno Autorizacao",
+            "key": "retoaut[{$AUT}]",
+            "delay": "300",
+            "history": "7d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONSULTA"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "4340491ce4d24b0381a1301cf5b4982e",
+                "expression": "last(/Template Sefaz NFE/retoaut[{$AUT}],#2)<>1",
+                "name": "Serviço Retorno de Autenticação na {HOST.NAME} autorizador {$AUT} - {ITEM.VALUE}",
+                "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Pagina da {HOST.NAME}",
+                    "expression": "last(/Template Sefaz NFE/discovery[{$LINK}],#2)<>1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "aa951d4b41de4478ad21a32872ccaaea",
+            "name": "Status Serviço",
+            "key": "servstatus[{$AUT}]",
+            "delay": "300",
+            "history": "7d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONSULTA"
+              }
+            ],
+            "triggers": [
+              {
+                "uuid": "91f193ca6fb24c5090ee272c9872da90",
+                "expression": "last(/Template Sefaz NFE/servstatus[{$AUT}],#2)<>1",
+                "name": "Serviço Status Serviço na {HOST.NAME} autorizador {$AUT} - {ITEM.VALUE}",
+                "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Pagina da {HOST.NAME}",
+                    "expression": "last(/Template Sefaz NFE/discovery[{$LINK}],#2)<>1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "valuemaps": [
+          {
+            "uuid": "5c09a0434ff84f84a82d18b9df44052c",
+            "name": "SEFAZ",
+            "mappings": [
+              {
+                "value": "0",
+                "newvalue": "Offline"
+              },
+              {
+                "value": "1",
+                "newvalue": "Disponivel"
+              },
+              {
+                "value": "2",
+                "newvalue": "Indisponivel"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "graphs": [
+      {
+        "uuid": "df463a00028f4ff8a7802b619ef18470",
+        "name": "Sefaz Servicos",
+        "graph_items": [
+          {
+            "color": "1A7C11",
+            "item": {
+              "host": "Template Sefaz NFE",
+              "key": "autstatus[{$AUT}]"
+            }
+          },
+          {
+            "sortorder": "1",
+            "color": "F63100",
+            "item": {
+              "host": "Template Sefaz NFE",
+              "key": "conscad[{$AUT}]"
+            }
+          },
+          {
+            "sortorder": "2",
+            "color": "2774A4",
+            "item": {
+              "host": "Template Sefaz NFE",
+              "key": "consprot[{$AUT}]"
+            }
+          },
+          {
+            "sortorder": "3",
+            "color": "A54F10",
+            "item": {
+              "host": "Template Sefaz NFE",
+              "key": "inustatus[{$AUT}]"
+            }
+          },
+          {
+            "sortorder": "4",
+            "color": "FC6EA3",
+            "item": {
+              "host": "Template Sefaz NFE",
+              "key": "recevent[{$AUT}]"
+            }
+          },
+          {
+            "sortorder": "5",
+            "color": "6C59DC",
+            "item": {
+              "host": "Template Sefaz NFE",
+              "key": "retoaut[{$AUT}]"
+            }
+          },
+          {
+            "sortorder": "6",
+            "color": "AC8C14",
+            "item": {
+              "host": "Template Sefaz NFE",
+              "key": "servstatus[{$AUT}]"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "acoes": [
+    {
+      "actionid": "57",
+      "name": "CRÍTICOS (Alta/Desastre) → Telegram + Discord",
+      "eventsource": "0",
+      "status": "0",
+      "esc_period": "1h",
+      "pause_suppressed": "1",
+      "notify_if_canceled": "1",
+      "pause_symptoms": "1",
+      "filter": {
+        "evaltype": "3",
+        "formula": "(A and B and C and D and E and F and G and H) and I",
+        "eval_formula": "(A and B and C and D and E and F and G and H) and I",
+        "conditions": [
+          {
+            "conditiontype": "4",
+            "operator": "5",
+            "value": "4",
+            "value2": "",
+            "formulaid": "A"
+          },
+          {
+            "conditiontype": "16",
+            "operator": "11",
+            "value": "",
+            "value2": "",
+            "formulaid": "B"
+          },
+          {
+            "conditiontype": "0",
+            "operator": "1",
+            "value": "60",
+            "value2": "",
+            "formulaid": "C"
+          },
+          {
+            "conditiontype": "0",
+            "operator": "1",
+            "value": "5",
+            "value2": "",
+            "formulaid": "D"
+          },
+          {
+            "conditiontype": "0",
+            "operator": "1",
+            "value": "44",
+            "value2": "",
+            "formulaid": "E"
+          },
+          {
+            "conditiontype": "0",
+            "operator": "1",
+            "value": "61",
+            "value2": "",
+            "formulaid": "F"
+          },
+          {
+            "conditiontype": "0",
+            "operator": "1",
+            "value": "67",
+            "value2": "",
+            "formulaid": "G"
+          },
+          {
+            "conditiontype": "0",
+            "operator": "1",
+            "value": "74",
+            "value2": "",
+            "formulaid": "H"
+          },
+          {
+            "conditiontype": "25",
+            "operator": "1",
+            "value": "sem-alerta-externo",
+            "value2": "",
+            "formulaid": "I"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "operationid": "132",
+          "actionid": "57",
+          "operationtype": "0",
+          "esc_period": "0",
+          "esc_step_from": "1",
+          "esc_step_to": "1",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "42"
+          },
+          "opmessage_grp": [],
+          "opmessage_usr": [
+            {
+              "userid": "1"
+            }
+          ]
+        },
+        {
+          "operationid": "133",
+          "actionid": "57",
+          "operationtype": "0",
+          "esc_period": "0",
+          "esc_step_from": "1",
+          "esc_step_to": "1",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "54"
+          },
+          "opmessage_grp": [],
+          "opmessage_usr": [
+            {
+              "userid": "1"
+            }
+          ]
+        }
+      ],
+      "recovery_operations": [
+        {
+          "operationid": "134",
+          "actionid": "57",
+          "operationtype": "11",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "0"
+          }
+        }
+      ]
+    },
+    {
+      "actionid": "58",
+      "name": "MTR e Internet externa → Telegram + Discord após 10 min",
+      "eventsource": "0",
+      "status": "0",
+      "esc_period": "10m",
+      "pause_suppressed": "1",
+      "notify_if_canceled": "0",
+      "pause_symptoms": "1",
+      "filter": {
+        "evaltype": "3",
+        "formula": "((A or B) and C and D) and E",
+        "eval_formula": "((A or B) and C and D) and E",
+        "conditions": [
+          {
+            "conditiontype": "0",
+            "operator": "0",
+            "value": "67",
+            "value2": "",
+            "formulaid": "A"
+          },
+          {
+            "conditiontype": "0",
+            "operator": "0",
+            "value": "74",
+            "value2": "",
+            "formulaid": "B"
+          },
+          {
+            "conditiontype": "4",
+            "operator": "5",
+            "value": "2",
+            "value2": "",
+            "formulaid": "C"
+          },
+          {
+            "conditiontype": "16",
+            "operator": "11",
+            "value": "",
+            "value2": "",
+            "formulaid": "D"
+          },
+          {
+            "conditiontype": "25",
+            "operator": "1",
+            "value": "sem-alerta-externo",
+            "value2": "",
+            "formulaid": "E"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "operationid": "137",
+          "actionid": "58",
+          "operationtype": "0",
+          "esc_period": "0",
+          "esc_step_from": "2",
+          "esc_step_to": "2",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "42"
+          },
+          "opmessage_grp": [],
+          "opmessage_usr": [
+            {
+              "userid": "1"
+            }
+          ]
+        },
+        {
+          "operationid": "138",
+          "actionid": "58",
+          "operationtype": "0",
+          "esc_period": "0",
+          "esc_step_from": "2",
+          "esc_step_to": "2",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "54"
+          },
+          "opmessage_grp": [],
+          "opmessage_usr": [
+            {
+              "userid": "1"
+            }
+          ]
+        }
+      ],
+      "recovery_operations": [
+        {
+          "operationid": "139",
+          "actionid": "58",
+          "operationtype": "11",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "0"
+          }
+        }
+      ]
+    },
+    {
+      "actionid": "66",
+      "name": "Telegram + Discord → Servidores – reinício, agente, TopSolid, disco",
+      "eventsource": "0",
+      "status": "0",
+      "esc_period": "1h",
+      "pause_suppressed": "1",
+      "notify_if_canceled": "1",
+      "pause_symptoms": "1",
+      "filter": {
+        "evaltype": "3",
+        "formula": "A and B and C and D and (E or F or G or H or I)",
+        "eval_formula": "A and B and C and D and (E or F or G or H or I)",
+        "conditions": [
+          {
+            "conditiontype": "16",
+            "operator": "11",
+            "value": "",
+            "value2": "",
+            "formulaid": "A"
+          },
+          {
+            "conditiontype": "0",
+            "operator": "0",
+            "value": "79",
+            "value2": "",
+            "formulaid": "B"
+          },
+          {
+            "conditiontype": "25",
+            "operator": "1",
+            "value": "sem-alerta-externo",
+            "value2": "",
+            "formulaid": "C"
+          },
+          {
+            "conditiontype": "4",
+            "operator": "6",
+            "value": "4",
+            "value2": "",
+            "formulaid": "D"
+          },
+          {
+            "conditiontype": "3",
+            "operator": "2",
+            "value": "has been restarted",
+            "value2": "",
+            "formulaid": "E"
+          },
+          {
+            "conditiontype": "3",
+            "operator": "2",
+            "value": "Zabbix agent is not available",
+            "value2": "",
+            "formulaid": "F"
+          },
+          {
+            "conditiontype": "3",
+            "operator": "2",
+            "value": "TopSolid'Pdm Server",
+            "value2": "",
+            "formulaid": "G"
+          },
+          {
+            "conditiontype": "3",
+            "operator": "2",
+            "value": "SQLTOPSOLID",
+            "value2": "",
+            "formulaid": "H"
+          },
+          {
+            "conditiontype": "3",
+            "operator": "2",
+            "value": "Disk space is low",
+            "value2": "",
+            "formulaid": "I"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "operationid": "154",
+          "actionid": "66",
+          "operationtype": "0",
+          "esc_period": "0",
+          "esc_step_from": "1",
+          "esc_step_to": "1",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "42"
+          },
+          "opmessage_grp": [],
+          "opmessage_usr": [
+            {
+              "userid": "6"
+            }
+          ]
+        },
+        {
+          "operationid": "158",
+          "actionid": "66",
+          "operationtype": "0",
+          "esc_period": "0",
+          "esc_step_from": "1",
+          "esc_step_to": "1",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "54"
+          },
+          "opmessage_grp": [],
+          "opmessage_usr": [
+            {
+              "userid": "1"
+            }
+          ]
+        }
+      ],
+      "recovery_operations": [
+        {
+          "operationid": "155",
+          "actionid": "66",
+          "operationtype": "11",
+          "evaltype": "0",
+          "opconditions": [],
+          "opmessage": {
+            "default_msg": "1",
+            "subject": "",
+            "message": "",
+            "mediatypeid": "0"
+          }
+        }
+      ]
+    }
+  ],
+  "midias": [
+    {
+      "mediatypeid": "42",
+      "name": "Telegram_3F",
+      "type": "4"
+    },
+    {
+      "mediatypeid": "54",
+      "name": "Discord",
+      "type": "1"
+    }
+  ]
+}
