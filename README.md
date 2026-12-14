@@ -3,11 +3,9 @@
 
 ![Dashboard](imagens/dashboardwan.png)
 
-## Por que foi criada
 
-Quando "a internet está lenta" ou "o e-mail não abre", a primeira pergunta é **onde está o problema**: no link da operadora, na rota até um serviço ou no próprio serviço. Sem medição, a TI só descobre testando na hora, depois da reclamação. Esta dashboard mede continuamente, a partir da rede da empresa, os dois links de internet e os destinos externos que importam para o negócio, e mostra a resposta em uma tela.
 
-## Problemas que resolve
+## Problemas Resovidos
 
 | Pergunta | Onde responde |
 |---|---|
@@ -46,6 +44,24 @@ Macros: `{$INET.PORT}` = 443 (53 nos DNS) · `{$INET.SLOW}` = 1 s.
 ### Template "MTR - Analise de Pacotes de Rede"
 
 Item mestre `mtr_json.sh["{$MTR.TARGET}","{$MTR.CYCLES}"]` → itens dependentes `mtr.destination.avg/best/worst/loss/stdev/host`, `mtr.hops`, `mtr.hop.firstpersistentloss`. Alertas de latência (aviso `{$MTR.RTT.WARN}` = 80 ms, crítico `{$MTR.RTT.HIGH}` = 150 ms), perda (aviso 2%, crítico 5%), pior latência e quantidade de saltos fora de `{$MTR.HOPS.MIN}`–`{$MTR.HOPS.MAX}` (10–14). Cada host define `{$MTR.TARGET}`.
+
+
+| Bloco | Host / template Zabbix | Tipo de coleta | Detalhe |
+|---|---|---|---|
+| **Destinos externos** (NIC.br, Registro.br, IX.br, SIMET, AWS SP, Microsoft 365, Cloudflare, gov.br, TOTVS, RNP, Rede-Rio, UFRJ, DNS .br) | hosts `Internet - <nome>`, grupo **INTERNET EXTERNA**. Templates **Internet – alvo externo HTTPS/DNS (3F)** + **Template Module ICMP Ping** | *Simple check* | `icmpping/icmppingloss/icmppingsec` (fping) e `net.tcp.service[tcp,,{$INET.PORT}]` + `.perf` (porta 443, ou 53 no DNS) |
+| **Aplicação HTTPS** | item `http.app.status` em cada destino | *HTTP agent* (2 min) | `GET https://{HOST.CONN}/` só com cabeçalhos; um JavaScript pega o **código HTTP final** (`scripts/preprocessamento/http_app_status.js`) |
+| **NTP** | hosts NTP.br | *Simple check* | `net.udp.service[ntp]` (UDP 123) |
+| **DNS públicos** | `Internet - Servidores DNS públicos` | *Simple check* | ping + porta 53 de 1.1.1.1, 8.8.8.8, 9.9.9.9, AdGuard, a.dns.br |
+| **Saúde geral** | `internet-saude-geral` | *Calculado* | `100*avg(last_foreach(/*/net.tcp.service[tcp,,{$INET.PORT}]?[group="INTERNET EXTERNA"]))` (igual para `icmpping`) |
+| **Link ativo (IP/operadora)** | `internet-saude-geral` | *HTTP agent* (2 min) → *dependentes* | `https://ipinfo.io/json` → JSONPath `$.ip` e `$.org` |
+| **DNS interno** | `internet-saude-geral` | *Zabbix agent* | `net.dns.perf[192.168.1.14 / .15 / 8.8.8.8 / 1.1.1.1, www.google.com,A,2,2]` (0 = falha) |
+| **Links / IPs públicos** (Frionline, SumiCity, Mikrotik, Google) | hosts `Link …`, grupo **net**, *Template Module ICMP Ping* | *Simple check* (1 min) | ping, perda e latência de cada IP de link |
+| **MTR** | hosts `MTR - <nome>`, grupo **Monitoramento MTR**, *Template MTR – Análise de Pacotes de Rede* | *External check* `mtr_json.sh["{$MTR.TARGET}","{$MTR.CYCLES}"]` (1 min) → 8 *dependentes* com JavaScript | melhor/média/pior, jitter (StDev), perda, saltos, IP do destino, **primeiro salto com perda persistente** |
+| **Speedtest** | hosts `Speed_test`, `Speed_test_Frionline`, *Template - SpeedTest* | *Trapper* `speedtestX` ← `zabbix_sender` (cron) | JSON do Ookla CLI → download, upload, latência, perda, **ISP** |
+| **Status oficial dos provedores** (scraping de API) | `status-provedores-internet` | *HTTP agent* (5 min) + JavaScript → `status.code[x]` (0–3) e `status.text[x]` | ver §4 |
+| **Sefaz NF-e** (scraping de HTML) | `Sefaz` | *HTTP agent* (5 min) + JavaScript | lê a tabela do Portal NF-e, linha **SVRS**; cor verde/amarelo/vermelho → 0/2/3 |
+
+
 
 
 ![alt text](imagens/zabbix/04-template-macros.png)
@@ -266,3 +282,46 @@ Um teste por hora por link costuma equilibrar histórico e consumo de banda. Par
 | `speedtest falhou` | Sem saída para a internet pela placa informada, licença não aceita ou servidor speedtest indisponível |
 | Itens dependentes "não suportado" | Pré-processamento sem "Descartar valor" em caso de falha (passo 1) |
 | Velocidade muito acima do contratado | JSONPath usando `bytes` no lugar de `bandwidth` (passo 1) |
+
+
+## Scraping
+
+Um **pré-processamento JavaScript** (arquivos em `scripts/preprocessamento/`) devolve `{"code":0-3,"text":"...","n":N}`. Dois itens *dependentes* separam `code` e `text`.
+
+| Provedor | URL | Regra |
+|---|---|---|
+| Cloudflare | `cloudflarestatus.com/api/v2/summary.json` | POPs do Brasil (GRU/GIG = principais) + incidentes que citam Brasil/LATAM |
+| AWS | `health.aws.amazon.com/public/currentevents` | só `sa-east-1` ou global pesa; resto = Informativo |
+| Google Cloud | `status.cloud.google.com/incidents.json` | só `southamerica-east1` ou global |
+| Azure | `azure.status.microsoft/en-us/status/feed/` (RSS) | Brasil/Global = Degradado |
+| IX.br | `status.ix.br/api/v1/components` e `/incidents` | só São Paulo e Rio de Janeiro pesam |
+| Akamai, DigitalOcean, GitHub | `…/api/v2/summary.json` (Statuspage) | indicador oficial |
+
+**0 Operacional · 1 Informativo** (manutenção ou fora do Brasil) **· 2 Degradado · 3 Interrupção.**
+
+**Sefaz:** `sefaz.portal.raw` baixa `nfe.fazenda.gov.br/portal/disponibilidade.aspx?versao=4.00`. O JavaScript (`sefaz_portal.js`) acha a linha do autorizador **SVRS** (`var aut='SVRS'`) e lê a cor de cada coluna. O template antigo *Template Sefaz NFE* (itens de agente) continua no host.
+
+---
+
+ Alertas e notificações
+
+| Trigger | Sev. | Regra |
+|---|---|---|
+| **Internet da 3F indisponível** | Desastre | `internet.saude.tcp` e `.icmp` < 50% por 3 min |
+| Internet da 3F instável | Média | < 80% por 5 min |
+| Link de internet trocou: agora saindo por {operadora} | Atenção | `change(internet.publico.org)=1` |
+| DNS interno SRV-DC/DC02 não resolve | Alta | 3 falhas seguidas |
+| {destino}: serviço 443 inacessível / conexão lenta | Média / Atenção | template (5 min / > `{$INET.SLOW}`) |
+| {destino}: HTTPS não responde / HTTP 5xx | Média | nodata 10 min / 2 leituras ≥ 500 |
+| NTP não responde | Média | 3 falhas |
+| Status oficial: {provedor} INTERRUPÇÃO / degradado – {texto} | Alta / Média | 2 leituras = 3 / ≥ 2 |
+| Sefaz SVRS INDISPONÍVEL / instável – {serviços} | Alta / Média | 2 leituras |
+| Unavailable by ICMP ping, perda e latência altas | Alta / Atenção | Template ICMP |
+
+* **Dependência:** todos os triggers de destinos dependem de *Internet da 3F indisponível*; numa queda do link chega um alerta só.
+* **Ação 58:** grupos INTERNET EXTERNA e MTR, severidade ≥ Atenção. Envia para **Telegram_3F + Discord no passo 2 (após 10 min)**.
+* **Ação 57:** Alta e Desastre dos outros grupos (inclui os links do grupo `net`).
+* **Silenciar um trigger:** adicione a tag `sem-alerta-externo` nele.
+
+---
+

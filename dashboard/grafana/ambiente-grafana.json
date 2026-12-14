@@ -1,0 +1,80 @@
+{
+  "grafana": "11.6.16",
+  "plugins": [
+    "grafana-googlesheets-datasource@2.6.1",
+    "gapit-htmlgraphics-panel@2.1.1",
+    "yesoreyeram-infinity-datasource@3.9.0",
+    "alexanderzobnin-zabbix-app@5.2.1"
+  ],
+  "datasources": [
+    {
+      "uid": "ff0c9851-3e76-4a55-8101-b75eb2ec5f34",
+      "name": "alexanderzobnin-zabbix-datasource",
+      "type": "alexanderzobnin-zabbix-datasource"
+    },
+    {
+      "uid": "f2e6a830-6d06-475a-941a-a2b7b5bad03f",
+      "name": "CSV - Planilha Serviços",
+      "type": "yesoreyeram-infinity-datasource"
+    },
+    {
+      "uid": "cg2mdivril62ob",
+      "name": "GLPI MariaDB SQL",
+      "type": "mysql"
+    },
+    {
+      "uid": "ceff8f5e-0e7b-4371-b63c-26869995d5df",
+      "name": "grafana-github-datasource",
+      "type": "grafana-github-datasource"
+    },
+    {
+      "uid": "df67b9ed-4e80-4d29-be34-35eaa1a41380",
+      "name": "grafana-googlesheets-datasource",
+      "type": "grafana-googlesheets-datasource"
+    },
+    {
+      "uid": "afv5x15nz50cga",
+      "name": "grafana-googlesheets-datasource-1",
+      "type": "grafana-googlesheets-datasource"
+    },
+    {
+      "uid": "c957df0b-7a20-4c5e-91f5-8ca13ef34bb4",
+      "name": "loki",
+      "type": "loki"
+    },
+    {
+      "uid": "bg2lbdephfv28c",
+      "name": "mssql",
+      "type": "mssql"
+    },
+    {
+      "uid": "cb7239ac-07e2-4eb5-8c62-cf06724ed450",
+      "name": "prometheus",
+      "type": "prometheus"
+    },
+    {
+      "uid": "KBLThTYIk",
+      "name": "Tempo",
+      "type": "tempo"
+    },
+    {
+      "uid": "bftoa41izaww0b",
+      "name": "tempo-demostracao",
+      "type": "tempo"
+    }
+  ],
+  "pastas": {
+    "internet-externa": {
+      "pasta": "REDES",
+      "folderUid": "c8e16405-caa9-41c3-9898-94259b59ac92"
+    },
+    "internet-externa-noc": {
+      "pasta": "REDES",
+      "folderUid": "c8e16405-caa9-41c3-9898-94259b59ac92"
+    },
+    "hub-3f-teste": {
+      "pasta": "TESTES",
+      "folderUid": "ed131ac3-166c-4530-bdd1-b33fae92cae5"
+    }
+  }
+}
