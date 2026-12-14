@@ -13,16 +13,8 @@
         "name": "Alertas Telegram/Rede"
       },
       {
-        "uuid": "ca746295528847c7b02d659e0ef9cb0a",
-        "name": "Alertas Telegram/Serviços Externos"
-      },
-      {
         "uuid": "0f307efa9f474e39adc4f977471ec8e6",
         "name": "INTERNET EXTERNA"
-      },
-      {
-        "uuid": "4d4d453d15094489a9d7775116ca8699",
-        "name": "monitoramento"
       },
       {
         "uuid": "0423071aa3664abdb03219422b84873a",
@@ -31,17 +23,13 @@
       {
         "uuid": "07dbe42033f94052bd63806a1cbdf6ef",
         "name": "net"
-      },
-      {
-        "uuid": "511cb7fc5e25403e8954e5be86b105f4",
-        "name": "We"
       }
     ],
     "templates": [
       {
         "uuid": "d01470a77b3f476686e6a023d4f0cec0",
-        "template": "Internet Alvo Externo 3F",
-        "name": "Internet – alvo externo HTTPS/DNS (3F)",
+        "template": "Internet Alvo Externo",
+        "name": "Internet – alvo externo HTTPS/DNS",
         "description": "Testes a partir do Zabbix server: TCP/HTTPS (porta 443) e tempo de conexão. Use junto com o template ICMP.",
         "groups": [
           {
@@ -66,9 +54,9 @@
             "triggers": [
               {
                 "uuid": "3aea23fa4ea846169b1449dc147d2071",
-                "expression": "avg(/Internet Alvo Externo 3F/net.tcp.service.perf[tcp,,{$INET.PORT}],15m)>{$INET.SLOW}",
+                "expression": "avg(/Internet Alvo Externo/net.tcp.service.perf[tcp,,{$INET.PORT}],15m)>{$INET.SLOW}",
                 "recovery_mode": "RECOVERY_EXPRESSION",
-                "recovery_expression": "avg(/Internet Alvo Externo 3F/net.tcp.service.perf[tcp,,{$INET.PORT}],15m)<{$INET.SLOW}",
+                "recovery_expression": "avg(/Internet Alvo Externo/net.tcp.service.perf[tcp,,{$INET.PORT}],15m)<{$INET.SLOW}",
                 "name": "{HOST.NAME}: conexão lenta (média 15 min > {$INET.SLOW} s)",
                 "priority": "WARNING",
                 "description": "Dispara quando a média dos últimos 15 min do tempo de conexão TCP passa de {$INET.SLOW} s. Alterado em 04/11/2026."
@@ -90,7 +78,7 @@
             "triggers": [
               {
                 "uuid": "747da7dc25a440638ca0d23c1ddf93b8",
-                "expression": "max(/Internet Alvo Externo 3F/net.tcp.service[tcp,,{$INET.PORT}],5m)=0",
+                "expression": "max(/Internet Alvo Externo/net.tcp.service[tcp,,{$INET.PORT}],5m)=0",
                 "name": "{HOST.NAME}: serviço {$INET.PORT} inacessível",
                 "priority": "AVERAGE"
               }
@@ -129,9 +117,7 @@
         ],
         "interfaces": [
           {
-            "type": "IPMI",
             "ip": "8.8.8.8",
-            "port": "623",
             "interface_ref": "if1"
           }
         ]
@@ -142,7 +128,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           }
         ],
         "groups": [
@@ -183,7 +169,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -200,7 +186,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -218,7 +204,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -245,7 +231,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -287,7 +273,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -304,7 +290,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -322,7 +308,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -349,7 +335,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -390,7 +376,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           }
         ],
         "groups": [
@@ -431,7 +417,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -448,7 +434,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -466,7 +452,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -493,7 +479,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -537,7 +523,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -554,7 +540,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -572,7 +558,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -599,7 +585,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -643,7 +629,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -660,7 +646,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -678,7 +664,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -705,7 +691,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -749,7 +735,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -766,7 +752,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -784,7 +770,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -850,7 +836,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -916,7 +902,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -982,7 +968,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -1009,7 +995,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -1053,7 +1039,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -1070,7 +1056,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -1088,7 +1074,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -1115,7 +1101,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -1159,7 +1145,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -1176,7 +1162,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -1194,7 +1180,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -1521,7 +1507,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ]
@@ -1546,7 +1532,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ]
@@ -1571,7 +1557,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ]
@@ -1596,7 +1582,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ]
@@ -1621,7 +1607,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ]
@@ -1636,7 +1622,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -1680,7 +1666,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -1697,7 +1683,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -1715,7 +1701,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -1738,7 +1724,7 @@
       },
       {
         "host": "internet-saude-geral",
-        "name": "Internet – saúde geral e link ativo (3F)",
+        "name": "Internet – saúde geral e link ativo",
         "description": "Visão consolidada: % de destinos externos respondendo, operadora/IP público em uso e resolução DNS (interna e pública).",
         "groups": [
           {
@@ -1880,8 +1866,8 @@
             ]
           },
           {
-            "name": "DNS interno SRV-DC (192.168.1.14): resolve www.google.com",
-            "key": "net.dns.perf[192.168.1.14,www.google.com,A,2,2]",
+            "name": "DNS interno DNS-INTERNO-1 (10.0.0.11): resolve www.google.com",
+            "key": "net.dns.perf[10.0.0.11,www.google.com,A,2,2]",
             "value_type": "FLOAT",
             "units": "s",
             "interface_ref": "if1",
@@ -1893,21 +1879,21 @@
             ],
             "triggers": [
               {
-                "expression": "avg(/internet-saude-geral/net.dns.perf[192.168.1.14,www.google.com,A,2,2],10m)>1",
-                "name": "DNS interno lento: SRV-DC demora mais de 1 s para resolver",
+                "expression": "avg(/internet-saude-geral/net.dns.perf[10.0.0.11,www.google.com,A,2,2],10m)>1",
+                "name": "DNS interno lento: DNS-INTERNO-1 demora mais de 1 s para resolver",
                 "priority": "WARNING"
               },
               {
-                "expression": "max(/internet-saude-geral/net.dns.perf[192.168.1.14,www.google.com,A,2,2],#3)=0",
-                "name": "DNS interno SRV-DC (192.168.1.14) não resolve nomes da internet",
+                "expression": "max(/internet-saude-geral/net.dns.perf[10.0.0.11,www.google.com,A,2,2],#3)=0",
+                "name": "DNS interno DNS-INTERNO-1 (10.0.0.11) não resolve nomes da internet",
                 "priority": "HIGH",
                 "description": "Com o DNS interno parado as estações não navegam, mesmo com o link funcionando."
               }
             ]
           },
           {
-            "name": "DNS interno SRV-DC02 (192.168.1.15): resolve www.google.com",
-            "key": "net.dns.perf[192.168.1.15,www.google.com,A,2,2]",
+            "name": "DNS interno DNS-INTERNO-2 (10.0.0.12): resolve www.google.com",
+            "key": "net.dns.perf[10.0.0.12,www.google.com,A,2,2]",
             "value_type": "FLOAT",
             "units": "s",
             "interface_ref": "if1",
@@ -1919,8 +1905,8 @@
             ],
             "triggers": [
               {
-                "expression": "max(/internet-saude-geral/net.dns.perf[192.168.1.15,www.google.com,A,2,2],#3)=0",
-                "name": "DNS interno SRV-DC02 (192.168.1.15) não resolve nomes da internet",
+                "expression": "max(/internet-saude-geral/net.dns.perf[10.0.0.12,www.google.com,A,2,2],#3)=0",
+                "name": "DNS interno DNS-INTERNO-2 (10.0.0.12) não resolve nomes da internet",
                 "priority": "HIGH"
               }
             ]
@@ -1933,7 +1919,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -1977,7 +1963,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -1994,7 +1980,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -2012,7 +1998,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -2039,7 +2025,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -2083,7 +2069,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -2100,7 +2086,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -2118,7 +2104,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -2145,7 +2131,7 @@
         "description": "Alvo externo para testes de conectividade (rede externa).",
         "templates": [
           {
-            "name": "Internet Alvo Externo 3F"
+            "name": "Internet Alvo Externo"
           },
           {
             "name": "Template Module ICMP Ping"
@@ -2189,7 +2175,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 (Zabbix 3F; monitor)"
+                "value": "Mozilla/5.0 (Zabbix; monitor)"
               }
             ],
             "retrieve_mode": "HEADERS",
@@ -2206,7 +2192,7 @@
                 "priority": "AVERAGE",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -2224,7 +2210,7 @@
                 "manual_close": "YES",
                 "dependencies": [
                   {
-                    "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+                    "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
                     "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50"
                   }
                 ],
@@ -2246,237 +2232,9 @@
         ]
       },
       {
-        "host": "Link Frionline 146",
-        "name": "Link Frionline 146",
-        "description": "Link Frionline 146",
-        "templates": [
-          {
-            "name": "Template Module ICMP Ping"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "type": "IPMI",
-            "ip": "146.112.41.2",
-            "port": "623",
-            "interface_ref": "if1"
-          }
-        ]
-      },
-      {
-        "host": "Link Secundario Frionline 74",
-        "name": "Link Secundario Frionline 74",
-        "description": "Link Secundário Frionline 74",
-        "templates": [
-          {
-            "name": "Template Module ICMP Ping"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "type": "IPMI",
-            "ip": "74.82.42.42",
-            "port": "623",
-            "interface_ref": "if1"
-          }
-        ]
-      },
-      {
-        "host": "Link Secundario Frionline  100.127.0.33",
-        "name": "Link Secundario Frionline  100.127.0.33",
-        "description": "Link Secundário Frionline 100.127.0.33",
-        "status": "DISABLED",
-        "templates": [
-          {
-            "name": "Template Module ICMP Ping"
-          }
-        ],
-        "groups": [
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "type": "IPMI",
-            "ip": "100.127.0.33",
-            "port": "623",
-            "interface_ref": "if1"
-          }
-        ]
-      },
-      {
-        "host": "Link Secundario Frionline  177.54.113.66",
-        "name": "Link Secundario Frionline  177.54.113.66",
-        "description": "Link Secundário Frionline  177.54.113.66",
-        "templates": [
-          {
-            "name": "Template Module ICMP Ping"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "type": "IPMI",
-            "ip": "177.54.113.66",
-            "port": "623",
-            "interface_ref": "if1"
-          }
-        ]
-      },
-      {
-        "host": "Link Secundario Frionline 177.54.113.255",
-        "name": "Link Secundario Frionline 177.54.113.255",
-        "description": "Link Secundário Frionline 177.54.113.255",
-        "templates": [
-          {
-            "name": "Template Module ICMP Ping"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "type": "IPMI",
-            "ip": "177.54.113.255",
-            "port": "623",
-            "interface_ref": "if1"
-          }
-        ]
-      },
-      {
-        "host": "Link SumiCity 1",
-        "name": "Link SumiCity 1",
-        "description": "Link SumiCity1",
-        "templates": [
-          {
-            "name": "Template Module ICMP Ping"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "type": "IPMI",
-            "ip": "1.0.0.3",
-            "port": "623",
-            "interface_ref": "if1"
-          }
-        ]
-      },
-      {
-        "host": "Link SumiCity 9",
-        "name": "Link SumiCity 9",
-        "description": "Link SumiCity 9",
-        "templates": [
-          {
-            "name": "Template Module ICMP Ping"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "type": "IPMI",
-            "ip": "9.9.9.9",
-            "port": "623",
-            "interface_ref": "if1"
-          }
-        ]
-      },
-      {
-        "host": "MTR - 3F Site",
-        "name": "MTR - 3F Site",
-        "description": "MTR - 3F Site",
-        "templates": [
-          {
-            "name": "Template MTR - Analise de Pacotes de Rede"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "Monitoramento MTR"
-          }
-        ],
-        "macros": [
-          {
-            "macro": "{$MTR.TARGET}",
-            "value": "74.50.66.26"
-          }
-        ]
-      },
-      {
-        "host": "MTR - Alpes SP",
-        "name": "MTR - Alpes SP",
-        "description": "MTR - Google DNS\n\n162.120.186.84\n\nIP Reverso 162-120-186-84.v4.fetch.tunnel.googlezip.net\nData 09h51min - 23/07/2026",
-        "templates": [
-          {
-            "name": "Template MTR - Analise de Pacotes de Rede"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "Monitoramento MTR"
-          }
-        ],
-        "macros": [
-          {
-            "macro": "{$MTR.TARGET}",
-            "value": "162.120.186.84"
-          }
-        ]
-      },
-      {
         "host": "MTR - Cloudflare DNS",
         "name": "MTR - Cloudflare DNS",
-        "description": "MTR - Google DNS",
+        "description": "MTR - Cloudflare DNS",
         "templates": [
           {
             "name": "Template MTR - Analise de Pacotes de Rede"
@@ -2522,78 +2280,6 @@
         ]
       },
       {
-        "host": "MTR - Frionline",
-        "name": "MTR - Frionline",
-        "description": "MTR - Google DNS",
-        "templates": [
-          {
-            "name": "Template MTR - Analise de Pacotes de Rede"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "Monitoramento MTR"
-          }
-        ],
-        "macros": [
-          {
-            "macro": "{$MTR.TARGET}",
-            "value": "191.240.255.58"
-          }
-        ]
-      },
-      {
-        "host": "MTR - Giga mais",
-        "name": "MTR - Giga mais",
-        "description": "MTR - Google DNS",
-        "templates": [
-          {
-            "name": "Template MTR - Analise de Pacotes de Rede"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "Monitoramento MTR"
-          }
-        ],
-        "macros": [
-          {
-            "macro": "{$MTR.TARGET}",
-            "value": "179.191.211.70"
-          }
-        ]
-      },
-      {
-        "host": "MTR - Giga mais Gateway 69",
-        "name": "MTR - Giga mais Gateway 69",
-        "description": "MTR - Gateway Giga+ 179.191.211.69",
-        "templates": [
-          {
-            "name": "Template MTR - Analise de Pacotes de Rede"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "Monitoramento MTR"
-          }
-        ],
-        "macros": [
-          {
-            "macro": "{$MTR.TARGET}",
-            "value": "179.191.211.69"
-          }
-        ]
-      },
-      {
         "host": "MTR - Google DNS",
         "name": "MTR - Google DNS",
         "description": "MTR - Google DNS",
@@ -2632,31 +2318,8 @@
             "macro": "{$MTR.TARGET}",
             "value": "ix.br"
           }
-        ]
-      },
-      {
-        "host": "MTR - MKT Local",
-        "name": "MTR - MKT Local",
-        "description": "MTR - MKT Router Local",
-        "templates": [
-          {
-            "name": "Template MTR - Analise de Pacotes de Rede"
-          }
         ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "Monitoramento MTR"
-          }
-        ],
-        "macros": [
-          {
-            "macro": "{$MTR.TARGET}",
-            "value": "192.168.0.254"
-          }
-        ]
+        "description": "MTR - IX.br SP ix.br"
       },
       {
         "host": "MTR - NTP.br SP",
@@ -2679,7 +2342,8 @@
             "macro": "{$MTR.TARGET}",
             "value": "a.st1.ntp.br"
           }
-        ]
+        ],
+        "description": "MTR - NTP.br SP"
       },
       {
         "host": "MTR - RNP RJ",
@@ -2702,26 +2366,17 @@
             "macro": "{$MTR.TARGET}",
             "value": "www.rnp.br"
           }
-        ]
+        ],
+        "description": "MTR - RNP RJ"
       },
       {
         "host": "Sefaz",
         "name": "Sefaz",
-        "description": "Monitoramento Sefaz",
-        "templates": [
-          {
-            "name": "Template Sefaz NFE"
-          }
-        ],
+        "description": "Disponibilidade da NF-e (Portal Nacional) – autorizador SVRS",
+        "templates": [],
         "groups": [
           {
-            "name": "Alertas Telegram/Serviços Externos"
-          },
-          {
-            "name": "monitoramento"
-          },
-          {
-            "name": "We"
+            "name": "INTERNET EXTERNA"
           }
         ],
         "interfaces": [
@@ -2815,36 +2470,8 @@
             }
           }
         ],
-        "macros": [
-          {
-            "macro": "{$AUT}",
-            "value": "SVRS",
-            "description": "Autorizador de pesquisa"
-          },
-          {
-            "macro": "{$LINK}",
-            "value": "http://www.nfe.fazenda.gov.br/portal/disponibilidade.aspx?versao=4.00&amp;tipoConteudo=Skeuqr8PQBY=",
-            "description": "Pag de monitoramento"
-          }
-        ],
+        "macros": [],
         "valuemaps": [
-          {
-            "name": "SEFAZ",
-            "mappings": [
-              {
-                "value": "0",
-                "newvalue": "Offline"
-              },
-              {
-                "value": "1",
-                "newvalue": "Disponível"
-              },
-              {
-                "value": "2",
-                "newvalue": "Indisponível"
-              }
-            ]
-          },
           {
             "name": "Sefaz disponibilidade",
             "mappings": [
@@ -2861,55 +2488,6 @@
                 "newvalue": "Indisponível"
               }
             ]
-          }
-        ]
-      },
-      {
-        "host": "Speed_test",
-        "name": "Speed_test",
-        "description": "Speed_teste",
-        "templates": [
-          {
-            "name": "Template - SpeedTest"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "port": "10051",
-            "interface_ref": "if1"
-          }
-        ]
-      },
-      {
-        "host": "Speed_test_Frionline",
-        "name": "Speed_test_Frionline",
-        "description": "Speed_teste\nFriOnline",
-        "templates": [
-          {
-            "name": "Template - SpeedTest"
-          }
-        ],
-        "groups": [
-          {
-            "name": "Alertas Telegram/Rede"
-          },
-          {
-            "name": "net"
-          }
-        ],
-        "interfaces": [
-          {
-            "ip": "192.168.3.240",
-            "port": "10051",
-            "interface_ref": "if1"
           }
         ]
       },
@@ -3700,7 +3278,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -3735,7 +3313,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -3770,7 +3348,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -3805,7 +3383,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -3840,7 +3418,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -3875,7 +3453,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -3910,7 +3488,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -3945,7 +3523,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -3980,7 +3558,7 @@
             "headers": [
               {
                 "name": "User-Agent",
-                "value": "Mozilla/5.0 Zabbix-3F status monitor"
+                "value": "Mozilla/5.0 Zabbix status monitor"
               },
               {
                 "name": "Accept",
@@ -4240,18 +3818,96 @@
             ]
           }
         ]
+      },
+      {
+        "host": "Link 1 - gateway",
+        "name": "Link 1 - gateway",
+        "description": "EXEMPLO: troque pelo IP do gateway/IP público do link 1",
+        "templates": [
+          {
+            "name": "Template Module ICMP Ping"
+          }
+        ],
+        "groups": [
+          {
+            "name": "Alertas Telegram/Rede"
+          },
+          {
+            "name": "net"
+          }
+        ],
+        "interfaces": [
+          {
+            "ip": "203.0.113.1",
+            "interface_ref": "if1"
+          }
+        ]
+      },
+      {
+        "host": "Link 2 - gateway",
+        "name": "Link 2 - gateway",
+        "description": "EXEMPLO: troque pelo IP do gateway/IP público do link 2",
+        "templates": [
+          {
+            "name": "Template Module ICMP Ping"
+          }
+        ],
+        "groups": [
+          {
+            "name": "Alertas Telegram/Rede"
+          },
+          {
+            "name": "net"
+          }
+        ],
+        "interfaces": [
+          {
+            "ip": "198.51.100.1",
+            "interface_ref": "if1"
+          }
+        ]
+      },
+      {
+        "host": "Speedtest_link1",
+        "name": "Speedtest_link1",
+        "description": "Recebe o JSON do speedtest via zabbix_sender (item trapper speedtestX)",
+        "templates": [
+          {
+            "name": "Template - SpeedTest"
+          }
+        ],
+        "groups": [
+          {
+            "name": "net"
+          }
+        ]
+      },
+      {
+        "host": "Speedtest_link2",
+        "name": "Speedtest_link2",
+        "description": "Recebe o JSON do speedtest via zabbix_sender (item trapper speedtestX)",
+        "templates": [
+          {
+            "name": "Template - SpeedTest"
+          }
+        ],
+        "groups": [
+          {
+            "name": "net"
+          }
+        ]
       }
     ],
     "triggers": [
       {
         "expression": "max(/internet-saude-geral/internet.saude.tcp,3m)<50 and max(/internet-saude-geral/internet.saude.icmp,3m)<50",
-        "name": "Internet da 3F indisponível: menos de 50% dos destinos externos respondem",
+        "name": "Internet da empresa indisponível: menos de 50% dos destinos externos respondem",
         "priority": "DISASTER",
-        "description": "Se muitos destinos (NIC.br, Cloudflare, AWS, Microsoft...) falham ao mesmo tempo, o problema é o link/firewall da 3F e não os provedores."
+        "description": "Se muitos destinos (NIC.br, Cloudflare, AWS, Microsoft...) falham ao mesmo tempo, o problema é o link/firewall local e não os provedores."
       },
       {
         "expression": "max(/internet-saude-geral/internet.saude.tcp,5m)<80 and max(/internet-saude-geral/internet.saude.icmp,5m)<80",
-        "name": "Internet da 3F instável: menos de 80% dos destinos externos respondem",
+        "name": "Internet da empresa instável: menos de 80% dos destinos externos respondem",
         "priority": "AVERAGE"
       }
     ]
